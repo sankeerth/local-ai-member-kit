@@ -12,6 +12,8 @@ Before starting, obtain these **privately from the owner**:
 
 Do not borrow another member's key or the owner's password. Being able to see a shared workstation in Tailscale does not grant SSH or access to its personal agents.
 
+**Security boundary:** this kit configures access and local tools; it does not put the Mac agent inside a protected VM. Mac tools run with your account permissions. Use a disposable project copy for unfamiliar code, and review requested actions. Read [the privacy and access limits](PRIVACY.md) before using sensitive files.
+
 This kit supports **Apple Silicon Macs**. A phone connects to your Mac-hosted agent; your Mac must remain awake and online. If you need an agent while your Mac is off, agree a separately hosted private agent with the owner instead.
 
 ## Files
