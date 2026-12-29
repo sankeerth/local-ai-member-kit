@@ -1,0 +1,5 @@
+name: ai4000-opencode-worker
+version: 0.2.1
+description: Mac-local coding worker using current Glimmer/Inkling models and inherited chat effort; Mac-account tools require approvals.
+provides_tools:
+  - opencode_work

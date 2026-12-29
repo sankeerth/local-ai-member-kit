@@ -1,0 +1,293 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "local/muse-glimmer-1.5-30b",
+  "default_agent": "build",
+  "update": "disable",
+  "share": "disabled",
+  "automations": false,
+  "snapshots": false,
+  "warming": false,
+  "formatter": false,
+  "lsp": false,
+  "compaction": {
+    "auto": true,
+    "background": false,
+    "buffer": 16384
+  },
+  "providers": {
+    "local": {
+      "name": "ai-4000 local only",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "CONFIGURE_WITH_INSTALLER",
+        "apiKey": "CONFIGURE_WITH_INSTALLER",
+        "encoding": "none",
+        "headerTimeout": false,
+        "chunkTimeout": false,
+        "timeout": false
+      },
+      "models": {
+        "muse-glimmer-1.5-30b": {
+          "name": "muse-glimmer-1.5-30b",
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "body": {
+            "reasoning_effort": "high",
+            "max_tokens": 32768
+          },
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            }
+          ]
+        },
+        "inkling-2-mini": {
+          "name": "inkling-2-mini",
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh"
+              ]
+            }
+          },
+          "body": {
+            "reasoning_effort": "high",
+            "max_tokens": 32768
+          },
+          "variants": [
+            {
+              "id": "low",
+              "body": {
+                "reasoning_effort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "reasoning_effort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "reasoning_effort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "reasoning_effort": "xhigh"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "local",
+      "effect": "allow"
+    },
+    {
+      "action": "integration.connect",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "mcp.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "plugin.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "experimental.server.pair",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "/opt/skills/*",
+      "effect": "allow"
+    },
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push*",
+      "effect": "deny"
+    }
+  ],
+  "skills": [],
+  "instructions": [],
+  "agents": {
+    "build": {
+      "model": "local/muse-glimmer-1.5-30b",
+      "steps": 64,
+      "system": "Implement only the requested change. Read relevant project instructions and use skills on demand. Verify changed behavior with meaningful tests. Report exact commands and results.  Owner authorizes explicit GPT advice through gpt_consult_submit/status/read with no confirmation. Send only the necessary exact prompt; no credentials or sealed outcomes. Do not rewrite forwarded messages. No automatic retries; ordinary execution has no internet. Other cloud routes remain blocked.",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "plan": {
+      "model": "local/muse-glimmer-1.5-30b",
+      "steps": 64,
+      "system": "Implement only the requested change. Read relevant project instructions and use skills on demand. Verify changed behavior with meaningful tests. Report exact commands and results.  Owner authorizes explicit GPT advice through gpt_consult_submit/status/read with no confirmation. Send only the necessary exact prompt; no credentials or sealed outcomes. Do not rewrite forwarded messages. No automatic retries; ordinary execution has no internet. Other cloud routes remain blocked.",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "review": {
+      "model": "local/inkling-2-mini",
+      "steps": 64,
+      "system": "Review the actual diff and acceptance criteria in a fresh context. Cite concrete findings. Do not edit files or merely endorse another model. Owner authorizes explicit GPT advice through gpt_consult_submit/status/read with no confirmation. Send only the necessary exact prompt; no credentials or sealed outcomes. Do not rewrite forwarded messages. No automatic retries; ordinary execution has no internet. Other cloud routes remain blocked.",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ],
+      "mode": "primary"
+    },
+    "compaction": {
+      "model": "local/inkling-2-mini",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "title": {
+      "disabled": true
+    },
+    "summary": {
+      "model": "local/inkling-2-mini",
+      "permissions": [
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    }
+  },
+  "mcp": {
+    "servers": {
+      "gpt-consult": {
+        "type": "local",
+        "command": [
+          "/usr/bin/python3",
+          "/opt/worker/gpt_client.py"
+        ],
+        "codemode": false
+      }
+    }
+  }
+}
